@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import goldLogo from "../../../public/images/sobre-gabriel-arkhe/logo-ga-gold.png";
+import styles from "./AboutGabrielSection.module.css";
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -115,7 +117,7 @@ export function AboutGabrielSection() {
   return (
     <section
       ref={sectionRef}
-      className="about-gabriel-section"
+      className={`about-gabriel-section ${styles.theme}`}
       id="sobre"
       data-header-theme="light"
     >
@@ -161,7 +163,7 @@ export function AboutGabrielSection() {
             <p>Sobre Gabriel Arkhé</p>
           </motion.div>
 
-          <h2>
+          <h2 className={styles.title}>
             <span className="about-gabriel-line-mask">
               <motion.span
                 className="about-gabriel-title-main"
@@ -180,13 +182,15 @@ export function AboutGabrielSection() {
               </motion.span>
             </span>
 
-            <span className="about-gabriel-line-mask">
-              <motion.span
-                className="about-gabriel-title-muted"
-                variants={lineReveal}
-              >
-                estratégia, estética
-              </motion.span>
+            <span className={styles.bandAnchor}>
+              <span className="about-gabriel-line-mask">
+                <motion.span
+                  className="about-gabriel-title-muted"
+                  variants={lineReveal}
+                >
+                  estratégia, estética
+                </motion.span>
+              </span>
             </span>
 
             <span className="about-gabriel-line-mask">
@@ -312,7 +316,8 @@ export function AboutGabrielSection() {
               }}
             >
               <Image
-                src="/images/sobre-gabriel-arkhe/logo-ga.png"
+                src={goldLogo}
+                unoptimized
                 alt="Gabriel Arkhé"
                 width={86}
                 height={86}

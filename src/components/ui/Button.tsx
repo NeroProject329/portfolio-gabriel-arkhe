@@ -10,11 +10,11 @@ type ButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 
 const variants: Record<ButtonVariant, string> = {
   light:
-    "border-white bg-white !text-[#050505] hover:bg-white/90 shadow-[0_18px_70px_rgba(255,255,255,0.14)]",
+    "border-white bg-white !text-[color:var(--button-text,#050505)] hover:bg-white/90 shadow-[0_18px_70px_rgba(255,255,255,0.14)]",
   dark:
     "border-white/10 bg-black !text-white hover:bg-black/88 shadow-[0_16px_60px_rgba(0,0,0,0.22)]",
   outline:
-    "border-white/18 bg-white/[0.02] !text-white hover:bg-white/[0.08] backdrop-blur-xl",
+    "border-white/18 bg-white/[0.02] !text-[color:var(--button-text,#fff)] hover:bg-white/[0.08] backdrop-blur-xl",
 };
 
 export function Button({

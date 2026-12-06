@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { SiteTheme } from "@/components/layout/SiteTheme";
 import "./globals.css";
+import "./home-theme.css";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -40,7 +42,9 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body className={`${inter.variable} ${cormorant.variable}`}>
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <SiteTheme>{children}</SiteTheme>
+        </SmoothScroll>
       </body>
     </html>
   );

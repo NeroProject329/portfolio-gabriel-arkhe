@@ -1,0 +1,50 @@
+.theme {
+  --closing-gold: #c39338;
+  --closing-rule: #c3933847;
+}
+
+.theme :global(.cta-eyebrow) > strong,
+.theme :global(.cta-side-star),
+.theme :global(.cta-note) > svg,
+.theme :global(.cta-button-secondary) > svg,
+.theme :global(.footer-brand) h3 span,
+.theme :global(.footer-statement-star),
+.theme :global(.footer-statement) strong,
+.theme :global(.footer-socials) a svg {
+  color: var(--closing-gold);
+}
+
+.theme :global(.cta-button-primary) > svg {
+  color: #886321;
+}
+
+.theme :global(.cta-eyebrow) > div,
+.theme :global(.footer-brand-line)::before {
+  background: var(--closing-gold);
+}
+
+.theme :global(.cta-side-line),
+.theme :global(.footer-brand-line)::after,
+.theme :global(.footer-statement)::before,
+.theme :global(.footer-statement)::after {
+  background: var(--closing-rule);
+}
+
+.theme :global(.footer-statement) {
+  border-color: var(--closing-rule);
+}
+
+.theme:global(.cta-section) {
+  border-bottom: 1px solid var(--site-accent, var(--closing-gold));
+}
+
+@media (min-width: 1025px) {
+  .theme:global(.cta-section) {
+    height: auto;
+    min-height: max(66svh, 540px);
+  }
+
+  .theme :global(.cta-shell) {
+    height: auto;
+  }
+}

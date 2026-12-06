@@ -10,6 +10,8 @@ import {
   useTransform,
 } from "motion/react";
 
+import details from "@/components/layout/ClosingDetails.module.css";
+
 const ctaViewport = {
   once: false,
   amount: 0.28,
@@ -92,7 +94,7 @@ export function CallToActionSection() {
   return (
     <section
       ref={sectionRef}
-      className="cta-section"
+      className={`cta-section ${details.theme}`}
       id="contato"
       data-header-theme="dark"
     >
@@ -209,7 +211,7 @@ export function CallToActionSection() {
             </motion.a>
 
             <motion.a
-              href="#projetos"
+              href="/portfolio"
               className="cta-button cta-button-secondary"
               variants={fadeUp}
             >

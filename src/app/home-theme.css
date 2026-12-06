@@ -1,0 +1,276 @@
+/* The home keeps its artwork in both palettes, with separate lighting for each surface. */
+.site-theme {
+  --home-card: light-dark(#fdfbf5, #141414);
+  --home-card-edge: light-dark(#e7e2d6, #292929);
+  --home-edge-fade: linear-gradient(
+    to bottom, #000 0%, transparent 14%, transparent 85%, #000 100%
+  );
+}
+
+.site-theme[data-site-theme="light"] .home-page .hero-section {
+  background: #ede9df;
+}
+
+.site-theme[data-site-theme="light"] .home-page :is(
+  .hero-cinematic-vignette, .hero-smoke-light, .hero-smoke-haze
+) {
+  display: none;
+}
+
+.home-page .hero-section h1 {
+  color: var(--site-ink);
+}
+
+.home-page .hero-section h1 + p,
+.home-page .hero-section h1 + p + div + div {
+  color: var(--site-muted) !important;
+}
+
+.home-page .hero-section [data-hero-secondary] {
+  --button-text: var(--site-ink);
+  background-color: color-mix(in srgb, var(--site-background) 55%, transparent);
+  border-color: var(--site-line);
+}
+
+.site-theme[data-site-theme="light"] .home-page .hero-section [data-hero-primary] {
+  --button-text: var(--site-on-ink);
+  background-color: var(--site-ink);
+  border-color: var(--site-ink);
+  box-shadow: 0 16px 32px #17161324;
+}
+
+.site-theme[data-site-theme="light"] .home-page .showcase3d-section {
+  color: var(--site-ink);
+  background: var(--site-background);
+}
+
+.site-theme[data-site-theme="light"] .home-page .showcase3d-background {
+  background: var(--site-background);
+}
+
+.site-theme[data-site-theme="light"] .home-page .showcase3d-video {
+  filter: grayscale(1) invert(1);
+  opacity: .42 !important;
+}
+
+.site-theme[data-site-theme="light"] .home-page .showcase3d-overlay {
+  background: linear-gradient(90deg, #f6f4ef 4%, #f6f4efe6 36%, #f6f4ef33 76%),
+    linear-gradient(0deg, #f6f4ef, transparent 42%) !important;
+}
+
+.site-theme[data-site-theme="light"] .home-page .showcase3d-card {
+  background: color-mix(in srgb, var(--home-card) 89%, transparent);
+  border-color: var(--home-card-edge);
+  box-shadow: 0 12px 24px #17161313;
+}
+
+.site-theme[data-site-theme="light"] .home-page .showcase3d-card-image {
+  filter: grayscale(1) brightness(.65);
+}
+
+.site-theme[data-site-theme="light"] .home-page .cta-section {
+  background-color: var(--site-background);
+}
+
+.site-theme[data-site-theme="light"] .home-page .cta-motion-bg {
+  filter: grayscale(1) invert(1);
+}
+
+.site-theme[data-site-theme="light"] .home-page .cta-overlay {
+  background: linear-gradient(90deg, #f6f4ef 8%, #f6f4efef 40%, #f6f4ef66 79%),
+    linear-gradient(0deg, #f6f4ef, transparent 44%) !important;
+}
+
+.site-theme[data-site-theme="light"] .home-page :is(.showcase3d-copy h2, .cta-content h2) {
+  text-shadow: none;
+}
+
+.site-theme[data-site-theme="light"] .home-page :is(
+  .showcase3d-copy h2, .showcase3d-card h3, .cta-content h2, .cta-note strong
+) {
+  color: var(--site-ink) !important;
+}
+
+.site-theme[data-site-theme="light"] .home-page :is(
+  .showcase3d-brand p, .showcase3d-indicator p, .showcase3d-eyebrow,
+  .showcase3d-copy p, .showcase3d-card p, .showcase3d-footer-left p,
+  .showcase3d-footer-left strong, .cta-content h2 span, .cta-description,
+  .cta-note p, .cta-eyebrow p, .cta-side-info li
+) {
+  color: var(--site-muted) !important;
+}
+
+.site-theme[data-site-theme="light"] .home-page .cta-button-primary {
+  background: var(--site-ink) !important;
+  color: var(--site-on-ink) !important;
+  border-color: var(--site-ink) !important;
+  box-shadow: 0 12px 26px #17161321;
+}
+
+.site-theme[data-site-theme="light"] .home-page .cta-button-primary svg {
+  color: #edcc90 !important;
+}
+
+.site-theme[data-site-theme="light"] .home-page .cta-button-secondary {
+  background: var(--site-background) !important;
+  color: var(--site-ink) !important;
+  border-color: var(--site-line) !important;
+}
+
+.site-theme[data-site-theme="dark"] .home-page :is(.manifesto-section, .featured-projects-section) {
+  background: var(--site-background);
+  color: var(--site-ink);
+}
+
+.site-theme[data-site-theme="dark"] .home-page .manifesto-section {
+  background: radial-gradient(ellipse 39% 36% at 37% 48%, #ffffff16, transparent),
+    var(--site-background) !important;
+}
+
+.site-theme[data-site-theme="dark"] .home-page .featured-projects-section {
+  background: radial-gradient(ellipse 38% 34% at 68% 44%, #ffffff15, transparent),
+    var(--site-background) !important;
+}
+
+.site-theme[data-site-theme="dark"] .home-page .featured-projects-shell {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.site-theme[data-site-theme="dark"] .home-page .manifesto-shell {
+  background: #ffffff07;
+  border-color: var(--site-line);
+  box-shadow: inset 0 1px #ffffff0c;
+}
+
+.site-theme[data-site-theme="dark"] .home-page :is(.manifesto-section, .featured-projects-section)::after {
+  display: none;
+}
+
+.site-theme[data-site-theme="dark"] .home-page .manifesto-background-lines {
+  filter: invert(1);
+  opacity: .62;
+}
+
+.site-theme[data-site-theme="light"] .home-page .showcase3d-section::before {
+  background: transparent !important;
+}
+
+/* Finish the edges of the artwork independently of its scroll animation. */
+.site-theme[data-site-theme="dark"] .home-page :is(.showcase3d-section, .cta-section) {
+  background-color: var(--site-background);
+}
+
+.site-theme[data-site-theme="dark"] .home-page .showcase3d-section::before {
+  background: var(--home-edge-fade),
+    radial-gradient(ellipse at center, transparent 45%, #0009) !important;
+}
+
+.site-theme[data-site-theme="dark"] .home-page .cta-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--home-edge-fade), linear-gradient(90deg, #000 48%, transparent 66%);
+  pointer-events: none;
+}
+
+.site-theme[data-site-theme="dark"] .home-page .cta-overlay {
+  background: none !important;
+}
+
+.site-theme[data-site-theme="dark"] .home-page .creation-process-section {
+  background: var(--site-background) !important;
+}
+
+.site-theme[data-site-theme="dark"] .home-page .about-gabriel-section {
+  background: radial-gradient(ellipse 24% 32% at 75% 35%, #ffffff38, transparent),
+    var(--site-background) !important;
+}
+
+@media (max-width: 767px) {
+  .site-theme[data-site-theme="dark"] .home-page .about-gabriel-section {
+    background-image: radial-gradient(ellipse 46% 21% at 50% 58%, #ffffff32, transparent) !important;
+  }
+}
+
+.site-theme[data-site-theme="dark"] .home-page :is(.creation-process-section, .about-gabriel-section)::before,
+.site-theme[data-site-theme="dark"] .home-page :is(.creation-process-section, .about-gabriel-section)::after {
+  display: none;
+}
+
+.site-theme[data-site-theme="dark"] .home-page :is(
+  .manifesto-copy h2, .manifesto-copy h3, .manifesto-card-content h3,
+  .featured-projects-intro h2, .featured-project-link,
+  .creation-process-title-strong, .creation-process-card-copy h3,
+  .about-gabriel-title-main, .about-gabriel-cta
+) {
+  color: var(--site-ink) !important;
+}
+
+.site-theme[data-site-theme="dark"] .home-page :is(
+  .manifesto-eyebrow, .manifesto-copy p, .manifesto-card-content p,
+  .featured-projects-eyebrow p, .featured-projects-intro > p,
+  .creation-process-eyebrow p, .creation-process-title-muted,
+  .creation-process-description, .creation-process-card-copy p,
+  .creation-process-signature strong, .creation-process-signature span,
+  .about-gabriel-eyebrow p, .about-gabriel-title-muted,
+  .about-gabriel-text p, .about-gabriel-card-copy p
+) {
+  color: var(--site-muted) !important;
+}
+
+.site-theme[data-site-theme="dark"] .home-page :is(
+  .featured-project-footer h3, .featured-project-link svg,
+  .creation-process-number, .about-gabriel-cta-icon, .about-gabriel-card-copy h3
+) {
+  color: var(--site-accent) !important;
+}
+
+.site-theme[data-site-theme="dark"] .home-page :is(
+  .manifesto-card-inner, .manifesto-card-icon, .featured-project-card,
+  .featured-project-footer, .creation-process-card, .about-gabriel-card
+) {
+  background: linear-gradient(145deg, #1c1c1c, var(--home-card)) !important;
+  border-color: var(--home-card-edge) !important;
+  box-shadow: inset 0 1px #ffffff0c, 0 12px 32px #0005;
+}
+
+.site-theme[data-site-theme="dark"] .home-page :is(
+  .manifesto-card-inner, .creation-process-card, .about-gabriel-card
+)::before {
+  background: linear-gradient(125deg, #fff1, transparent 42%) !important;
+}
+
+.site-theme[data-site-theme="dark"] .home-page :is(
+  .manifesto-shell, .manifesto-background-lines, .manifesto-slider-mark,
+  .about-gabriel-cta-icon, .creation-process-timeline > span
+) {
+  border-color: var(--site-line);
+}
+
+.site-theme[data-site-theme="dark"] .home-page :is(
+  .about-gabriel-cta-icon, .creation-process-timeline > span
+) {
+  background: var(--home-card) !important;
+}
+
+.site-theme[data-site-theme="dark"] .home-page :is(
+  .creation-process-icon-img, .about-gabriel-card-img
+) {
+  filter: grayscale(1) invert(1) brightness(1.3) !important;
+}
+
+.site-theme[data-site-theme="dark"] .home-page .about-gabriel-photo-card {
+  background: linear-gradient(145deg, #222, #101010) !important;
+  border-color: var(--home-card-edge);
+}
+
+.site-theme[data-site-theme="dark"] .footer-section {
+  background: var(--site-background) !important;
+}
+
+.site-theme[data-site-theme="dark"] .footer-section::before {
+  display: none;
+}

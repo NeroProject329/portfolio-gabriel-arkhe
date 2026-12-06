@@ -2,14 +2,17 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useSyncExternalStore } from "react";
+
+import details from "./ClosingDetails.module.css";
 
 const navigationLinks = [
-  { label: "Início", href: "#" },
-  { label: "Projetos", href: "#projetos" },
-  { label: "Sobre", href: "#sobre" },
-  { label: "Serviços", href: "#servicos" },
-  { label: "Contato", href: "#contato" },
+  { label: "Início", href: "/" },
+  { label: "Projetos", href: "/portfolio" },
+  { label: "Sobre", href: "/#sobre" },
+  { label: "Serviços", href: "/#projetos" },
+  { label: "Contato", href: "/#contato" },
 ];
 
 const servicesLinks = [
@@ -62,11 +65,31 @@ const fadeUp = {
   },
 };
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const preference = window.matchMedia(reducedMotionQuery);
+  preference.addEventListener("change", onChange);
+  return () => preference.removeEventListener("change", onChange);
+}
+
+function getReducedMotionPreference() {
+  return window.matchMedia(reducedMotionQuery).matches;
+}
+
+function getInitialReducedMotionPreference() {
+  return false;
+}
+
 export function Footer() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotionPreference,
+    getInitialReducedMotionPreference,
+  );
 
   return (
-    <footer className="footer-section" data-header-theme="dark">
+    <footer className={`footer-section ${details.theme}`} data-header-theme="dark">
       <div className="footer-grid-lines" />
 
       <div className="footer-shell">
@@ -144,7 +167,7 @@ export function Footer() {
             <nav>
               {servicesLinks.map((link, index) => (
                 <motion.a
-                  href="#servicos"
+                  href="/#projetos"
                   key={link}
                   initial={{
                     opacity: 0,

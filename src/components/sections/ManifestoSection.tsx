@@ -1,5 +1,6 @@
 "use client";
 
+import { ManifestoOrbit } from "@/components/three/ManifestoOrbit";
 import { type ReactNode, useRef } from "react";
 import { Code2, Grid2X2, Target, TrendingUp } from "lucide-react";
 import {
@@ -8,6 +9,8 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
+
+import styles from "./ManifestoSection.module.css";
 
 type ManifestoCard = {
   number: string;
@@ -196,7 +199,7 @@ export function ManifestoSection() {
   return (
     <section
       ref={sectionRef}
-      className="manifesto-section"
+      className={`manifesto-section ${styles.theme}`}
       id="manifesto"
       data-header-theme="light"
     >
@@ -210,7 +213,7 @@ export function ManifestoSection() {
         <motion.div
           className="manifesto-background-lines"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 0.62 }}
+          whileInView={{ opacity: 0.88 }}
           viewport={manifestoViewport}
           transition={{ duration: 1.05, ease: smoothEase }}
         />
@@ -245,7 +248,7 @@ export function ManifestoSection() {
           </motion.div>
 
           <motion.div
-            className="manifesto-visual"
+            className="manifesto-visual isolate"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={manifestoViewport}
@@ -295,55 +298,57 @@ export function ManifestoSection() {
               Performance
             </motion.span>
 
-            <motion.div
-              className="manifesto-orbit orbit-one"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={manifestoViewport}
-              transition={{ duration: 0.9, delay: 0.32, ease: smoothEase }}
-            />
+            <ManifestoOrbit>
+              <motion.div
+                className="manifesto-orbit orbit-one"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={manifestoViewport}
+                transition={{ duration: 0.9, delay: 0.32, ease: smoothEase }}
+              />
 
-            <motion.div
-              className="manifesto-orbit orbit-two"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={manifestoViewport}
-              transition={{ duration: 0.9, delay: 0.42, ease: smoothEase }}
-            />
+              <motion.div
+                className="manifesto-orbit orbit-two"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={manifestoViewport}
+                transition={{ duration: 0.9, delay: 0.42, ease: smoothEase }}
+              />
 
-            <motion.div
-              className="manifesto-dashed-orbit"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={manifestoViewport}
-              transition={{ duration: 0.9, delay: 0.5, ease: smoothEase }}
-            />
+              <motion.div
+                className="manifesto-dashed-orbit"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={manifestoViewport}
+                transition={{ duration: 0.9, delay: 0.5, ease: smoothEase }}
+              />
 
-            <motion.div
-              className="manifesto-sphere"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={manifestoViewport}
-              transition={{ duration: 0.9, delay: 0.48, ease: smoothEase }}
-            >
-              <div className="manifesto-sphere-shine" />
-            </motion.div>
+              <motion.div
+                className="manifesto-sphere"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={manifestoViewport}
+                transition={{ duration: 0.9, delay: 0.48, ease: smoothEase }}
+              >
+                <div className="manifesto-sphere-shine" />
+              </motion.div>
 
-            <motion.span
-              className="manifesto-dot dot-one"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={manifestoViewport}
-              transition={{ duration: 0.75, delay: 0.56, ease: smoothEase }}
-            />
+              <motion.span
+                className="manifesto-dot dot-one"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={manifestoViewport}
+                transition={{ duration: 0.75, delay: 0.56, ease: smoothEase }}
+              />
 
-            <motion.span
-              className="manifesto-dot dot-two"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={manifestoViewport}
-              transition={{ duration: 0.75, delay: 0.64, ease: smoothEase }}
-            />
+              <motion.span
+                className="manifesto-dot dot-two"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={manifestoViewport}
+                transition={{ duration: 0.75, delay: 0.64, ease: smoothEase }}
+              />
+            </ManifestoOrbit>
           </motion.div>
 
           <motion.div
@@ -361,10 +366,14 @@ export function ManifestoSection() {
               },
             }}
           >
-            <h2>
-              {titleLines.map((line) => (
+            <h2 className={styles.title}>
+              {titleLines.map((line, index) => (
                 <span className="manifesto-line-mask" key={line}>
-                  <motion.span variants={lineReveal}>{line}</motion.span>
+                  <motion.span variants={lineReveal}>
+                    <span className={index === 0 ? styles.shortRule : styles.longRule}>
+                      {line}
+                    </span>
+                  </motion.span>
                 </span>
               ))}
             </h2>

@@ -10,6 +10,8 @@ import {
   useTransform,
 } from "motion/react";
 
+import styles from "./Showcase3DSection.module.css";
+
 const showcaseCards = [
   {
     title: "Motion",
@@ -36,7 +38,6 @@ const showcaseCards = [
 const titleLines = [
   "Cada detalhe pensado",
   "para transformar",
-  "navegação em experiência.",
 ];
 
 const showcaseViewport = {
@@ -131,7 +132,7 @@ export function Showcase3DSection() {
   return (
     <motion.section
       ref={sectionRef}
-      className="showcase3d-section"
+      className={`showcase3d-section ${styles.theme}`}
       id="showcase-3d"
       data-header-theme="dark"
       style={{
@@ -228,11 +229,16 @@ export function Showcase3DSection() {
             </motion.span>
 
             <h2>
-              {titleLines.map((line) => (
-                <span className="showcase3d-line-mask" key={line}>
+              {titleLines.map((line, index) => (
+                <span className={index === 1 ? `showcase3d-line-mask ${styles.bandLine}` : "showcase3d-line-mask"} key={line}>
                   <motion.span variants={lineReveal}>{line}</motion.span>
                 </span>
               ))}
+              <span className={`showcase3d-line-mask ${styles.experienceLine}`}>
+                <motion.span variants={lineReveal}>
+                  navegação em <span className={styles.experienceWord}>experiência.</span>
+                </motion.span>
+              </span>
             </h2>
 
             <motion.p variants={fadeUp}>

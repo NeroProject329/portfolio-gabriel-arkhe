@@ -1,0 +1,29 @@
+.theme {
+  --process-gold: #c39338;
+  --process-gold-rule: #c3933861;
+}
+
+.theme :global(.creation-process-logo) {
+  opacity: 1;
+}
+
+.theme :global(.creation-process-eyebrow) > span,
+.theme :global(.creation-process-title-line)::before {
+  background: var(--process-gold);
+}
+
+.theme :global(.creation-process-title-line)::after,
+.theme :global(.creation-process-timeline)::before,
+.theme :global(.creation-process-timeline) > span::after,
+.theme :global(.creation-process-signature)::after,
+.theme :global(.creation-process-divider) {
+  background: var(--process-gold-rule);
+}
+
+.theme :global(.creation-process-timeline) > span {
+  border-color: var(--process-gold);
+}
+
+.theme :global(.creation-process-number) {
+  color: #886321;
+}

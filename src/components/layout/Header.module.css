@@ -1,0 +1,140 @@
+.header {
+  --header-shadow: rgb(0 0 0 / 34%);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  color: var(--site-ink);
+  background-color: transparent;
+  pointer-events: none;
+  transition: transform .36s cubic-bezier(.22, 1, .36, 1),
+    background-color .24s ease, box-shadow .24s ease, color .24s ease;
+}
+
+.header[data-scrolled="true"],
+.header[data-menu-open="true"] {
+  background-color: var(--site-background);
+}
+
+[data-site-theme="dark"] .header {
+  --header-shadow: rgb(217 174 98 / 32%);
+}
+
+.header[data-scrolled="true"] {
+  box-shadow: 0 6px 14px -4px var(--header-shadow);
+}
+
+.header[data-menu-open="true"] {
+  box-shadow: none;
+}
+
+.header[data-hidden="true"]:not(:has(:focus-visible)) {
+  transform: translateY(-105%);
+}
+
+.brand {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.4rem, 2.5vw, 2.1875rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.06em;
+  white-space: nowrap;
+}
+
+.header .navLink {
+  position: relative;
+  color: var(--site-muted);
+  font-size: .78125rem;
+  font-weight: 500;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  transition: color .24s ease;
+}
+
+.navLink::after {
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 1px;
+  background: var(--site-accent);
+  content: "";
+}
+
+.header .navLink:hover,
+.header .navLink[aria-current="page"] {
+  color: var(--site-ink);
+}
+
+.control:not([aria-expanded]) {
+  border-color: var(--site-line);
+}
+
+.mobileMenu {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  display: grid;
+  max-height: calc(100dvh - 96px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 clamp(20px, 6vw, 32px) 20px;
+  background: var(--site-background);
+  color: var(--site-ink);
+  box-shadow: 0 6px 14px -4px var(--header-shadow);
+  pointer-events: auto;
+}
+
+.mobileLink {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  border-bottom: 1px solid var(--site-line);
+  font-size: .9375rem;
+  font-weight: 600;
+}
+
+.mobileMenu .mobileLink[aria-current="page"] {
+  color: var(--site-accent);
+}
+
+.mobileMenu .mobileWhatsapp {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  border-radius: 8px;
+  background: var(--site-ink);
+  color: var(--site-on-ink);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+@media (max-width: 380px) {
+  .brand {
+    font-size: 1.3125rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobileMenu {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header .navLink {
+    transition: none;
+  }
+}
+
+:global(html[data-site-reveal]) .header,
+:global(html[data-site-reveal]) .header .navLink {
+  transition: none;
+}
+
+@media (max-width: 767px) {
+  .header > div > div > .whatsapp[href^="https://wa.me"] {
+    display: none !important;
+  }
+}

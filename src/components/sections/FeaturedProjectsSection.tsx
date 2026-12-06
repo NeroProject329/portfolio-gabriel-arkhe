@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { projectPath, projects } from "@/lib/projects";
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -10,44 +12,9 @@ import {
   useTransform,
 } from "motion/react";
 
-const projects = [
-  {
-    title: "SaaS Marcenaria",
-    category: "SAAS",
-    image: "/images/projetos-em-destaque/projeto1.png",
-    size: "large",
-  },
-  {
-    title: "SaaS de Investimentos",
-    category: "SAAS",
-    image: "/images/projetos-em-destaque/projeto2.png",
-    size: "large",
-  },
-  {
-    title: "Landing Page Premium",
-    category: "LANDING PAGE",
-    image: "/images/projetos-em-destaque/projeto3.png",
-    size: "normal",
-  },
-  {
-    title: "Loja Virtual",
-    category: "LOJA",
-    image: "/images/projetos-em-destaque/projeto4.png",
-    size: "normal",
-  },
-  {
-    title: "Dashboard Analytics",
-    category: "DASHBOARD",
-    image: "/images/projetos-em-destaque/projeto5.png",
-    size: "normal",
-  },
-  {
-    title: "Checkout & Pagamento",
-    category: "SISTEMA",
-    image: "/images/projetos-em-destaque/projeto6.png",
-    size: "normal",
-  },
-];
+import styles from "./FeaturedProjectsSection.module.css";
+
+const MotionLink = motion.create(Link);
 
 const featuredViewport = {
   once: false,
@@ -160,6 +127,7 @@ export function FeaturedProjectsSection() {
               variants={fadeUp}
             >
               <motion.span
+                className={styles.eyebrowRule}
                 initial={{ scaleX: 0, transformOrigin: "left center" }}
                 whileInView={{ scaleX: 1 }}
                 viewport={featuredViewport}
@@ -181,13 +149,13 @@ export function FeaturedProjectsSection() {
               </span>
 
               <span className="featured-projects-line-mask">
-                <motion.span variants={lineReveal}>
+                <motion.span variants={lineReveal} className={styles.rightBar}>
                   marcas que precisam
                 </motion.span>
               </span>
 
               <span className="featured-projects-line-mask">
-                <motion.span variants={lineReveal}>se destacar.</motion.span>
+                <motion.span variants={lineReveal} className={styles.leftRule}>se destacar.</motion.span>
               </span>
             </h2>
 
@@ -201,7 +169,7 @@ export function FeaturedProjectsSection() {
           {projects.map((project, index) => (
             <motion.article
               className={`featured-project-card ${
-                project.size === "large" ? "featured-project-card-large" : ""
+                project.featured ? "featured-project-card-large" : ""
               }`}
               key={project.title}
               initial={{
@@ -219,8 +187,8 @@ export function FeaturedProjectsSection() {
                 ease: smoothEase,
               }}
             >
-              <motion.a
-                href="#"
+              <MotionLink
+                href={projectPath(project.slug)}
                 aria-label={`Ver projeto ${project.title}`}
                 initial={{
                   y: prefersReducedMotion ? 0 : 34,
@@ -283,7 +251,7 @@ export function FeaturedProjectsSection() {
                       alt={project.title}
                       fill
                       sizes={
-                        project.size === "large"
+                        project.featured
                           ? "(max-width: 768px) 100vw, 38vw"
                           : "(max-width: 768px) 100vw, 25vw"
                       }
@@ -310,14 +278,14 @@ export function FeaturedProjectsSection() {
                     ease: smoothEase,
                   }}
                 >
-                  <h3>{project.title}</h3>
+                  <h3 className={styles.cardTitle}>{project.title}</h3>
 
                   <div className="featured-project-link">
                     <span>Ver projeto</span>
-                    <ArrowUpRight size={17} strokeWidth={1.8} />
+                    <ArrowUpRight size={17} strokeWidth={1.8} className={styles.cardArrow} aria-hidden="true" />
                   </div>
                 </motion.div>
-              </motion.a>
+              </MotionLink>
             </motion.article>
           ))}
         </motion.div>

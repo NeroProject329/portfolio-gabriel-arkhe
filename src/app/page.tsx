@@ -1,5 +1,3 @@
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ManifestoSection } from "@/components/sections/ManifestoSection";
 import { FeaturedProjectsSection } from "@/components/sections/FeaturedProjectsSection";
@@ -11,8 +9,7 @@ import { CallToActionSection } from "@/components/sections/CallToActionSection";
 
 export default function Home() {
   return (
-    <main>
-      <Header />
+    <main className="home-page">
       <HeroSection />
       <ManifestoSection />
       <FeaturedProjectsSection />
@@ -20,7 +17,6 @@ export default function Home() {
       <CreationProcessSection />
       <AboutGabrielSection />
       <CallToActionSection />
-       <Footer />
     </main>
   );
 }

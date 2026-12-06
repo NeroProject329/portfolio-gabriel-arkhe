@@ -1,0 +1,78 @@
+.theme {
+  --about-gold: #c39338;
+  --about-gold-rule: #c3933861;
+}
+
+.theme :global(.about-gabriel-logo-ga) {
+  filter: none;
+  opacity: 1;
+}
+
+.theme :global(.about-gabriel-photo-line),
+.theme :global(.about-gabriel-photo-line)::after,
+.theme :global(.about-gabriel-eyebrow) > span,
+.theme :global(.about-gabriel-title-line)::before,
+.theme :global(.about-gabriel-cta) > span::before {
+  background: var(--about-gold);
+}
+
+.theme :global(.about-gabriel-title-line)::after,
+.theme :global(.about-gabriel-cta) > span::after {
+  background: var(--about-gold-rule);
+}
+
+.theme :global(.about-gabriel-cta-icon) {
+  color: #886321;
+  border-color: var(--about-gold-rule);
+}
+
+.title {
+  isolation: isolate;
+}
+
+.bandAnchor {
+  display: block;
+  position: relative;
+}
+
+.bandAnchor::before {
+  content: "";
+  position: absolute;
+  inset-inline: 42.5% -18%;
+  top: -0.43em;
+  height: 1em;
+  z-index: -1;
+  background: light-dark(#c39338, #7b5824);
+  pointer-events: none;
+}
+
+.theme .bandAnchor :global(.about-gabriel-title-muted) {
+  color: light-dark(#524838, #eee2cd);
+}
+
+.theme :global(.about-gabriel-card) {
+  border-color: var(--about-gold-rule);
+}
+
+.theme :global(.about-gabriel-card) h3 {
+  position: relative;
+  color: #886321;
+}
+
+.theme :global(.about-gabriel-card) h3::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -5px;
+  width: 22px;
+  height: 1px;
+  background: var(--about-gold);
+}
+
+@media (max-width: 767px) {
+  .bandAnchor::before {
+    inset-inline-end: 0;
+    top: -0.28em;
+    height: 0.8em;
+  }
+}

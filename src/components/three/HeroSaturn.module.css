@@ -1,0 +1,96 @@
+.stage {
+  position: relative;
+  height: clamp(510px, 46vw, 710px);
+  pointer-events: none;
+}
+
+.planet {
+  position: absolute;
+  left: calc(100% + clamp(0px, 8vw - 110px, 100px));
+  top: 50%;
+  width: clamp(850px, 92vw, 1600px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.planet canvas,
+.poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.planet canvas {
+  visibility: hidden;
+}
+
+.planet[data-webgl-ready] canvas {
+  visibility: visible;
+}
+
+.planet[data-webgl-ready] .poster {
+  visibility: hidden;
+}
+
+.poster {
+  background: center / contain no-repeat url("/images/hero/hero-saturn.webp");
+}
+
+@media (max-width: 1023px) {
+  .stage {
+    height: clamp(290px, 79vw, 490px);
+    overflow: clip;
+    mask-image: linear-gradient(to bottom, transparent, #000 13%, #000 87%, transparent);
+    margin-inline: -2rem;
+  }
+
+  .planet {
+    left: 93%;
+    width: clamp(520px, 145vw, 900px);
+  }
+}
+
+@media (max-width: 767px) {
+  .stage {
+    margin-inline: calc(-1 * clamp(24px, 7vw, 34px));
+  }
+}
+
+@media (max-width: 350px) {
+  .stage {
+    height: clamp(200px, 85vw, 270px);
+  }
+
+  .planet {
+    left: 89%;
+    width: clamp(330px, 138vw, 480px);
+  }
+}
+
+@media (max-width: 350px) {
+  .hero:global(.hero-section) h1 {
+    font-size: clamp(1.5rem, 9.5vw, 2rem) !important;
+  }
+
+  .hero :global(.hero-title-mask) > span {
+    white-space: normal !important;
+  }
+
+  .hero h1 + p + div {
+    flex-direction: column !important;
+  }
+
+  .hero h1 + p + div + div,
+  .hero > div:global(.relative.mx-auto.flex) > div:last-child > div:last-child {
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 8px 12px !important;
+  }
+
+  .hero > div:global(.relative.mx-auto.flex) > div:last-child > div:first-child span:nth-child(2) {
+    white-space: normal !important;
+    text-align: center;
+  }
+}

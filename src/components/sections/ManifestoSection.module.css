@@ -1,0 +1,105 @@
+@media (min-width: 1025px) {
+  .title.title {
+    margin-inline-start: 26%;
+  }
+}
+
+.theme {
+  --manifesto-gold: var(--site-accent);
+}
+
+.theme :global(.manifesto-small-line),
+.theme :global(.manifesto-card-line) {
+  background: var(--manifesto-gold);
+}
+
+.theme :global(.manifesto-card-icon) svg {
+  color: var(--manifesto-gold);
+}
+
+.shortRule,
+.longRule {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.shortRule::after,
+.longRule::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  height: 1px;
+  background: var(--manifesto-gold);
+}
+
+.shortRule::after {
+  left: 0;
+  width: 47%;
+}
+
+.longRule::after {
+  right: 0;
+  width: 76%;
+}
+
+.theme :global(.manifesto-compass) {
+  color: var(--manifesto-gold);
+  border-color: #a49a85;
+}
+
+.theme :global(.manifesto-tag):is(:global(.tag-strategy), :global(.tag-exp), :global(.tag-tech)) {
+  z-index: 1;
+  color: var(--site-accent);
+  text-shadow:
+    0 0 2px var(--site-background),
+    0 0 4px var(--site-background);
+}
+
+.theme :global(.tag-tech) {
+  isolation: isolate;
+}
+
+.theme :global(.tag-tech)::before {
+  content: "";
+  position: absolute;
+  inset: -1px -3px;
+  z-index: -1;
+  border-radius: 2px;
+  background: var(--site-background);
+  box-shadow: 0 0 5px 2px var(--site-background);
+  pointer-events: none;
+}
+
+.theme :global(.manifesto-cards-3d) {
+  background: linear-gradient(150deg, light-dark(#fff, #282828), light-dark(#c7c5be, #161616));
+  box-shadow:
+    0 0 0 1px light-dark(#b9b7af, #363636),
+    0 4px 0 -1px light-dark(#c0beb6, #1d1d1d),
+    0 18px 36px -15px #26241d66;
+}
+
+.theme :global(.manifesto-card-inner) {
+  background: linear-gradient(150deg, #fff 15%, #f0efeb 68%, #e3e1db);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #d3d0c7;
+}
+
+.theme :global(.manifesto-card-icon) {
+  background: linear-gradient(145deg, #fff 18%, #f0eee9 60%, #dad7cf);
+  box-shadow:
+    0 2px 0 #c9c5bb,
+    0 6px 10px #26241d29,
+    0 12px 20px -6px #26241d3b,
+    inset 0 1px 0 #fff;
+}
+
+[data-site-theme="dark"] .theme :global(.manifesto-compass) {
+  background: transparent;
+}
+
+.theme :global(.manifesto-card-top) > span {
+  color: var(--site-accent);
+}

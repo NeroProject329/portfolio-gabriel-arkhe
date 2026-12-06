@@ -9,6 +9,9 @@ import {
   useTransform,
 } from "motion/react";
 
+import processLogo from "../../../public/images/processo-de-criacao/logo-ga-gold.png";
+import styles from "./CreationProcessSection.module.css";
+
 const processSteps = [
   {
     number: "01",
@@ -124,7 +127,7 @@ export function CreationProcessSection() {
   return (
     <section
       ref={sectionRef}
-      className="creation-process-section"
+      className={`creation-process-section ${styles.theme}`}
       id="processo"
       data-header-theme="light"
     >
@@ -237,7 +240,9 @@ export function CreationProcessSection() {
             }}
           >
             <Image
-              src="/images/processo-de-criacao/logo-GA.png"
+              src={processLogo}
+              loading="eager"
+              unoptimized
               alt="Gabriel Arkhé"
               width={76}
               height={76}

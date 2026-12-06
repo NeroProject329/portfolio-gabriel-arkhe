@@ -1,0 +1,64 @@
+.theme {
+  --showcase-gold: var(--site-accent);
+}
+
+.theme :global(.showcase3d-footer-right),
+.theme :global(.showcase3d-card-arrow),
+.theme :global(.showcase3d-footer-left) > span {
+  color: var(--showcase-gold);
+}
+
+.theme :global(.showcase3d-brand) > span,
+.theme :global(.showcase3d-light-dot),
+.theme :global(.showcase3d-dots .active) {
+  background: var(--showcase-gold);
+  box-shadow: 0 0 12px #c3933880;
+}
+
+.theme :global(.showcase3d-line) {
+  background: linear-gradient(90deg, var(--showcase-gold), #c3933852 56%, transparent) !important;
+  box-shadow: none !important;
+}
+
+.theme :global(.showcase3d-footer) {
+  border-top-color: #c3933847;
+}
+
+.theme .bandLine {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  clip-path: inset(0 0 0 -100vw);
+}
+
+.bandLine::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 2px;
+  inset-inline-start: -100vw;
+  inset-inline-end: calc(100% - min(3em, 55%));
+  height: 0.94em;
+  z-index: -1;
+  background: light-dark(#d8b878, #805e2b);
+  pointer-events: none;
+}
+
+.theme .experienceLine {
+  overflow: visible;
+  clip-path: inset(0 -0.65em 0 0);
+}
+
+.experienceWord {
+  position: relative;
+  display: inline-block;
+}
+
+.experienceWord::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0 -0.6em;
+  inset-block-end: 2px;
+  height: 1px;
+  background: var(--showcase-gold);
+  pointer-events: none;
+}

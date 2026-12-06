@@ -2,136 +2,115 @@
 
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { type ReactNode, useEffect, useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
+import styles from "./Header.module.css";
 
 const WHATSAPP_URL =
   "https://wa.me/5511925995735?text=Ol%C3%A1%2C%20Gabriel.%20Quero%20criar%20um%20projeto%20digital%20premium.";
 
 const navItems = [
-  { label: "Portfólio", href: "#projetos" },
-  { label: "Sobre", href: "#sobre" },
-  { label: "Processo", href: "#processo" },
-  { label: "Contato", href: "#contato" },
+  { label: "Início", href: "/" },
+  { label: "Portfólio", href: "/portfolio" },
+  { label: "Sobre", href: "/#sobre" },
+  { label: "Processo", href: "/#processo" },
+  { label: "Contato", href: "/#contato" },
 ];
 
-type HeaderTheme = "dark" | "light";
+const TOP_ZONE = 90;
+const HIDE_DISTANCE = 54;
+const REVEAL_DISTANCE = 18;
 
-const HEADER_HEIGHT = 92;
+type HeaderProps = { portfolioPage: boolean; darkTheme: boolean; themeControl: ReactNode };
 
-export function Header() {
+export function Header({ portfolioPage, darkTheme, themeControl }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [theme, setTheme] = useState<HeaderTheme>("dark");
-
-  const themeRef = useRef<HeaderTheme>("dark");
-  const frameRef = useRef<number | null>(null);
-
-  const isLightSection = theme === "light";
-
-  const headerColor = isLightSection ? "#000000" : "#ffffff";
-
-  const headerSoftColor = isLightSection
-    ? "#000000"
-    : "rgba(255, 255, 255, 0.68)";
-
-  const buttonBorder = isLightSection
-    ? "rgba(0, 0, 0, 0.28)"
-    : "rgba(255, 255, 255, 0.22)";
-
-  const buttonBackground = isLightSection
-    ? "rgba(255, 255, 255, 0.42)"
-    : "rgba(255, 255, 255, 0.045)";
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const activePage = portfolioPage ? "/portfolio" : "/";
 
   function closeMenu() {
     setIsOpen(false);
   }
 
   useEffect(() => {
-    function getCurrentTheme(): HeaderTheme {
-      const sections = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-header-theme]")
-      );
+    let lastY = Math.max(window.scrollY, 0);
+    let direction = 0;
+    let distance = 0;
+    let frame: number | null = null;
 
-      const readPoint = window.scrollY + HEADER_HEIGHT;
+    function updateHeader() {
+      frame = null;
+      const y = Math.max(window.scrollY, 0);
+      const delta = y - lastY;
+      const nextDirection = Math.sign(delta);
+      lastY = y;
 
-      let activeTheme: HeaderTheme = "dark";
-
-      for (const section of sections) {
-        const sectionTop = section.offsetTop;
-        const sectionBottom = sectionTop + section.offsetHeight;
-
-        if (readPoint >= sectionTop && readPoint < sectionBottom) {
-          activeTheme =
-            section.dataset.headerTheme === "light" ? "light" : "dark";
-          break;
-        }
+      if (nextDirection && nextDirection !== direction) {
+        direction = nextDirection;
+        distance = 0;
       }
 
-      return activeTheme;
-    }
+      distance += Math.abs(delta);
+      setIsScrolled(y > 0);
 
-    function updateTheme() {
-      const nextTheme = getCurrentTheme();
-
-      if (themeRef.current !== nextTheme) {
-        themeRef.current = nextTheme;
-        setTheme(nextTheme);
+      if (isOpen || y < TOP_ZONE) {
+        setIsHidden(false);
+        distance = 0;
+      } else if (direction > 0 && distance > HIDE_DISTANCE) {
+        setIsHidden(true);
+        distance = 0;
+      } else if (direction < 0 && distance > REVEAL_DISTANCE) {
+        setIsHidden(false);
+        distance = 0;
       }
     }
 
-    function onScrollOrResize() {
-      if (frameRef.current) return;
-
-      frameRef.current = requestAnimationFrame(() => {
-        frameRef.current = null;
-        updateTheme();
-      });
+    function onScroll() {
+      if (frame === null) {
+        frame = requestAnimationFrame(updateHeader);
+      }
     }
 
-    updateTheme();
-
-    window.addEventListener("scroll", onScrollOrResize, { passive: true });
-    window.addEventListener("resize", onScrollOrResize);
+    updateHeader();
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
-      if (frameRef.current) {
-        cancelAnimationFrame(frameRef.current);
-      }
-
-      window.removeEventListener("scroll", onScrollOrResize);
-      window.removeEventListener("resize", onScrollOrResize);
+      window.removeEventListener("scroll", onScroll);
+      if (frame !== null) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    desktop.addEventListener("change", closeMenu);
+    return () => desktop.removeEventListener("change", closeMenu);
+  }, [isOpen]);
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 pointer-events-none"
-      data-current-theme={theme}
+      className={styles.header}
+      data-current-theme={darkTheme ? "dark" : "light"}
+      data-scrolled={isScrolled}
+      data-hidden={isHidden && !isOpen}
+      data-menu-open={isOpen}
     >
-      <div className="mx-auto flex h-[92px] w-full max-w-[1760px] items-center justify-between px-5 sm:px-8 lg:px-[76px] pointer-events-auto">
-        <Link
-          href="#inicio"
-          onClick={closeMenu}
-          className="font-display text-[12px] font-medium leading-none tracking-[-0.06em] transition-colors duration-300 sm:text-[25px] lg:text-[35px]"
-          style={{ color: headerColor }}
-        >
+      <div className="pointer-events-auto mx-auto flex h-[92px] w-full max-w-[1760px] items-center justify-between px-5 sm:px-8 lg:px-[76px]">
+        <Link href="/" onClick={closeMenu} className={styles.brand}>
           Gabriel Arkhé
         </Link>
 
-        <nav className="hidden items-center gap-[60px] lg:flex">
+        <nav className="hidden items-center gap-7 lg:flex xl:gap-12 2xl:gap-[60px]" aria-label="Navegação principal">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-[12.5px] font-medium uppercase tracking-[0.09em] transition-colors duration-300"
-              style={{ color: headerSoftColor }}
-              onMouseEnter={(event) => {
-                event.currentTarget.style.color = headerColor;
-              }}
-              onMouseLeave={(event) => {
-                event.currentTarget.style.color = headerSoftColor;
-              }}
+              aria-current={item.href === activePage ? "page" : undefined}
+              className={styles.navLink}
             >
               {item.label}
             </Link>
@@ -139,77 +118,63 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
+          {themeControl}
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
-            className="hidden h-[48px] items-center gap-3 rounded-[7px] border px-5 text-[14px] font-semibold backdrop-blur-xl transition-colors duration-300 sm:flex"
-            style={{
-              color: headerColor,
-              borderColor: buttonBorder,
-              background: buttonBackground,
-            }}
+            className={`hidden h-12 items-center gap-3 rounded-[7px] border px-5 text-sm font-semibold sm:flex ${styles.whatsapp} ${styles.control}`}
           >
-            <FaWhatsapp className="h-4 w-4" />
+            <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
             WhatsApp
           </a>
 
-         <button
-  type="button"
-  aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
-  onClick={() => setIsOpen((value) => !value)}
-  className="flex h-12 w-12 items-center justify-center rounded-[8px] border backdrop-blur-xl transition-colors duration-300 lg:hidden"
-  style={{
-    color: headerColor,
-    borderColor: buttonBorder,
-    background: isOpen
-      ? isLightSection
-        ? "rgba(255, 255, 255, 0.52)"
-        : "rgba(255, 255, 255, 0.07)"
-      : buttonBackground,
-  }}
->
-  {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-6 w-6" />}
-</button>
+          <button
+            type="button"
+            aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={isOpen}
+            aria-controls={isOpen ? "mobile-navigation" : undefined}
+            onClick={() => setIsOpen((value) => !value)}
+            className={`flex h-12 w-12 items-center justify-center rounded-lg border lg:hidden ${styles.control}`}
+          >
+            {isOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+          </button>
         </div>
       </div>
 
       <AnimatePresence>
         {isOpen && (
-<motion.div
-  className="pointer-events-auto fixed left-4 right-4 top-[104px] z-[60] h-auto overflow-visible rounded-[22px] border border-white/12 bg-black/90 p-4 shadow-[0_30px_100px_rgba(0,0,0,0.65)] backdrop-blur-2xl sm:left-8 sm:right-8 lg:hidden"
-  initial={{ opacity: 0, y: -14, scale: 0.98 }}
-  animate={{ opacity: 1, y: 0, scale: 1 }}
-  exit={{ opacity: 0, y: -14, scale: 0.98 }}
-  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
->
-  <nav className="flex flex-col">
-    {navItems.map((item, index) => (
-      <Link
-        key={item.href}
-        href={item.href}
-        onClick={closeMenu}
-        className="flex min-h-[58px] items-center justify-between border-b border-white/8 px-3 text-[15px] font-semibold text-white/86 transition hover:text-white last:border-b-0"
-      >
-        <span>{item.label}</span>
-
-        <span className="text-xs font-semibold text-white/36">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      </Link>
-    ))}
-
-  <a
-  href={WHATSAPP_URL}
-  target="_blank"
-  rel="noreferrer"
-  className="mobile-menu-whatsapp mt-4 flex h-12 items-center justify-center gap-3 rounded-[12px] border border-white bg-white text-sm font-semibold text-black shadow-[0_18px_40px_rgba(0,0,0,0.28)]"
->
-  <FaWhatsapp className="h-4 w-4" />
-  <span>Falar no WhatsApp</span>
-</a>
-  </nav>
-</motion.div>
+          <motion.nav
+            id="mobile-navigation"
+            data-lenis-prevent
+            aria-label="Navegação principal"
+            className={styles.mobileMenu}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }}
+            transition={{ duration: reduceMotion ? 0 : 0.22 }}
+          >
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={item.href === activePage ? "page" : undefined}
+                onClick={closeMenu}
+                className={styles.mobileLink}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className={styles.mobileWhatsapp}
+            >
+              <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
+              Falar no WhatsApp
+            </a>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

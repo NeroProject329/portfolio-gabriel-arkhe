@@ -1,0 +1,87 @@
+.theme {
+  color-scheme: light dark;
+  --site-background: light-dark(#f6f4ef, #000);
+  --site-footer: light-dark(#eeebe3, #000);
+  --site-ink: light-dark(#171613, #f5f5f5);
+  --site-muted: light-dark(#5f5b53, #b5b5b5);
+  --site-accent: light-dark(#886321, #d9ae62);
+  --site-line: light-dark(#dcd6c9, #333);
+  --site-placeholder: light-dark(#e9e6df, #242424);
+  --site-on-ink: light-dark(#fffdf7, #171717);
+  --site-shadow: light-dark(#2d271e80, #0009);
+  background: var(--site-background);
+  color: var(--site-ink);
+}
+
+.theme[data-site-theme="light"] {
+  color-scheme: light;
+}
+
+.theme[data-site-theme="dark"] {
+  color-scheme: dark;
+}
+
+.themeToggle {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--site-line);
+  border-radius: 8px;
+  color: var(--site-ink);
+  cursor: pointer;
+}
+
+.themeToggle[aria-pressed="true"] {
+  color: var(--site-accent);
+}
+
+.themeToggle:is(:hover, :focus-visible) {
+  border-color: var(--site-accent);
+}
+
+.themeToggle:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
+}
+
+.themeToggle .sun,
+.themeToggle[aria-pressed="true"] .moon {
+  display: none;
+}
+
+.themeToggle[aria-pressed="true"] .sun {
+  display: block;
+}
+
+.theme :global(.footer-section) {
+  --closing-gold: var(--site-accent);
+  --closing-rule: var(--site-line);
+  background: var(--site-footer) !important;
+  color: var(--site-ink);
+}
+
+.theme :global(.footer-section)::before {
+  background: var(--site-line);
+}
+
+.theme :global(.footer-copyright),
+.theme :global(.footer-column),
+.theme :global(.footer-statement) {
+  border-color: var(--site-line) !important;
+}
+
+.theme :global(.footer-brand) h3,
+.theme :global(.footer-column) a:hover,
+.theme :global(.footer-column) h4::after {
+  color: var(--site-ink) !important;
+}
+
+.theme :global(.footer-brand) p,
+.theme :global(.footer-column) h4,
+.theme :global(.footer-column) a,
+.theme :global(.footer-statement) p,
+.theme :global(.footer-copyright) p {
+  color: var(--site-muted) !important;
+}

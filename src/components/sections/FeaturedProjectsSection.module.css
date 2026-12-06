@@ -1,0 +1,37 @@
+.rightBar,
+.leftRule {
+  position: relative;
+  isolation: isolate;
+}
+
+.rightBar::before,
+.leftRule::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: #c39338;
+  pointer-events: none;
+}
+
+.rightBar::before {
+  inset-inline: 59% 0;
+  bottom: 2px;
+  height: 0.9em;
+  background: light-dark(#c39338, #58401c);
+}
+
+.leftRule::before {
+  inset-inline-start: 0;
+  bottom: 2px;
+  width: min(3em, 100%);
+  height: 1px;
+}
+
+.cardTitle.cardTitle,
+.cardArrow {
+  color: #886321;
+}
+
+:global(.featured-projects-eyebrow) .eyebrowRule {
+  background: #c39338;
+}
