@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import styles from "./HomePreloader.module.css";
 
 const visitKey = "arkhe:home-loaded:v1";
+const firstVisitMinimum = 2500;
 const firstVisitLimit = 4000;
-const repeatVisitLimit = 350;
+const repeatVisitMinimum = 1600;
+const repeatVisitLimit = 2000;
 
 export function HomePreloader() {
   const [finished, setFinished] = useState(false);
@@ -20,6 +22,7 @@ export function HomePreloader() {
 
     const video = document.querySelector<HTMLVideoElement>("[data-preload-video]");
     let fontsReady = false;
+    let minimumElapsed = false;
     let active = true;
 
     function finish() {
@@ -39,9 +42,13 @@ export function HomePreloader() {
           // Storage is optional.
         }
       }
-      finish();
+      if (minimumElapsed) finish();
     }
 
+    const minimumTimer = window.setTimeout(() => {
+      minimumElapsed = true;
+      checkReadiness();
+    }, returning ? repeatVisitMinimum : firstVisitMinimum);
     const timeout = window.setTimeout(finish, returning ? repeatVisitLimit : firstVisitLimit);
 
     window.addEventListener("load", checkReadiness);
@@ -54,6 +61,7 @@ export function HomePreloader() {
 
     return () => {
       active = false;
+      window.clearTimeout(minimumTimer);
       window.clearTimeout(timeout);
       window.removeEventListener("load", checkReadiness);
       video?.removeEventListener("canplaythrough", checkReadiness);

@@ -6,8 +6,8 @@
   place-items: center;
   overflow: hidden;
   isolation: isolate;
-  background: radial-gradient(ellipse at center, #302217 0%, #17120e 44%, #0c0b0a 76%);
-  color: #f2e8d8;
+  background: #000;
+  color: #e3c67d;
   animation: release 0s 5s forwards;
 }
 
@@ -18,7 +18,7 @@
   background: repeating-radial-gradient(
     ellipse 48% 37% at center,
     transparent 0 12%,
-    #c6ae8929 12.1% 12.3%,
+    #d4af3740 12.1% 12.3%,
     transparent 12.4% 19%
   );
   mask-image: radial-gradient(ellipse at center, transparent 16%, #000 44%, transparent 75%);
@@ -50,7 +50,7 @@
 .label {
   font-size: 0.75rem;
   letter-spacing: 0.24em;
-  color: #c6ae89;
+  color: #d4af37;
 }
 
 @keyframes release {
