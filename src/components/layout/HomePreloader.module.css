@@ -4,9 +4,26 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background: #0c0b0a;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, #302217 0%, #17120e 44%, #0c0b0a 76%);
   color: #f2e8d8;
   animation: release 0s 5s forwards;
+}
+
+.overlay::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-radial-gradient(
+    ellipse 48% 37% at center,
+    transparent 0 12%,
+    #c6ae8929 12.1% 12.3%,
+    transparent 12.4% 19%
+  );
+  mask-image: radial-gradient(ellipse at center, transparent 16%, #000 44%, transparent 75%);
+  content: "";
+  pointer-events: none;
 }
 
 .overlay[data-finished="true"] {
@@ -19,18 +36,20 @@
 .content {
   display: grid;
   justify-items: center;
-  gap: 0.75rem;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 .brand {
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(3rem, 12vw, 6rem);
+  font-size: clamp(4rem, 21vw, 17rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
   line-height: 0.9;
 }
 
 .label {
   font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.24em;
   color: #c6ae89;
 }
 
