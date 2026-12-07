@@ -153,7 +153,8 @@ export function Showcase3DSection() {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
+          data-preload-video
         >
           <source src="/videos/showcase-3d.webm" type="video/webm" />
           <source src="/videos/showcase-3d.mp4" type="video/mp4" />

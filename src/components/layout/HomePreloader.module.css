@@ -1,0 +1,45 @@
+.overlay {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0c0b0a;
+  color: #f2e8d8;
+  animation: release 0s 5s forwards;
+}
+
+.overlay[data-finished="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 200ms;
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.brand {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(3rem, 12vw, 6rem);
+  line-height: 0.9;
+}
+
+.label {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: #c6ae89;
+}
+
+@keyframes release {
+  to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay[data-finished="true"] {
+    transition: none;
+  }
+}

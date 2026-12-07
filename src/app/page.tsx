@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HomePreloader } from "@/components/layout/HomePreloader";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ManifestoSection } from "@/components/sections/ManifestoSection";
 import { FeaturedProjectsSection } from "@/components/sections/FeaturedProjectsSection";
@@ -37,6 +38,7 @@ const website = {
 export default function Home() {
   return (
     <main className="home-page">
+      <HomePreloader />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
