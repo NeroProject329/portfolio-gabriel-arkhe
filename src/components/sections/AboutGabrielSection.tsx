@@ -237,9 +237,8 @@ export function AboutGabrielSection() {
             </motion.p>
 
             <motion.p variants={fadeUp}>
-              Meu trabalho une design, tecnologia e visão comercial para
-              transformar sites, lojas e sistemas em ativos digitais reais —
-              não apenas páginas bonitas.
+              Na Arkhé, uno design, tecnologia e visão comercial para criar
+              sites, lojas virtuais e sistemas sob medida para cada negócio.
             </motion.p>
           </motion.div>
 
